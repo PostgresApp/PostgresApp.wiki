@@ -38,10 +38,10 @@ This is a scratchpad for issues discussed or to be discussed in the regular main
 
 ## Building / Extensions
 * Python 3 [#551](https://github.com/PostgresApp/PostgresApp/issues/551) 
-** Is the approach to build against python.org the best one?
-** Work on linking against Python stable ABI upstream
-** Check how this does work with python virtual environments (venv)
-** Document the stuff
+  * Is the approach to build against python.org the best one?
+  * Work on linking against Python stable ABI upstream
+  * Check how this does work with python virtual environments (venv)
+  * Document the stuff
 * `libedit` vs. `libreadline` [#144](https://github.com/PostgresApp/PostgresApp/issues/144). Licences issues, check if macOS still provides `bash` and thus the broken wrapper, fix makefile, deal with (document) conversion of history files etc. (TB has more info)
 * Create an overview which extensions are supported on cloud providers, review how we compare with this, maybe include more or refer to extension building documentation / repository [#504](https://github.com/PostgresApp/PostgresApp/issues/504)
 * Include `boost` dependent extensions [`postgis_sfcgal`](https://github.com/PostgresApp/PostgresApp/issues/529) and [`pgrouting`](https://github.com/PostgresApp/PostgresApp/issues/288)
