@@ -1,0 +1,70 @@
+This is a scratchpad for issues discussed or to be discussed in the regular maintainer meetings aiming to keep a better overview and track progress.
+
+## Hot Issues
+* Apple Silicon [#602](https://github.com/PostgresApp/PostgresApp/issues/602)
+  * Are there yet possibilities for virtualisation of macOS?: [SimpleVM](https://github.com/KhaosT/SimpleVM)? [Parallels Desktop](https://my.parallels.com/desktop/beta)? [UTM](https://getutm.app/)? 
+  * GUI App als Universal Binary, PostgreSQL (et al) built for single arch with arm/x86 prefixes. Does this require increasing the min. OS version?
+  * only PostgreSQL >= 13?
+  * Update to Python 3.9 necessary?
+  * Which Packages for Download? (e.g. all versions & all architectures, pg{11, 12, 13} x86_64, pg13 arm64)
+  * PostgreSQL on-disk data structure should likely be incompatible (arch-dependent): Document upgrade path, detect specific error on startup and report in GUI. Early tests suggest that's not the case - how can we be sure?
+* Crash on macOS 11 with endpoint_security SystemExtenstions and `EINTR` [#610](https://github.com/PostgresApp/PostgresApp/issues/610), [#620]( https://github.com/PostgresApp/PostgresApp/issues/620)
+  * Build a minimal environment to reproduce issue (VM?)
+  * Build minimal workload to reliably trigger issue
+  * Bring the issue (again) to the attention of `-hackers` [Bugs1](https://www.postgresql.org/message-id/flat/16827-7606aeb21d38c228%40postgresql.org), [Bugs2](https://www.postgresql.org/message-id/flat/16832-943d33fd58eb26e4%40postgresql.org)
+  * Discuss and work on an upstream patch, maybe even patch PostgresApp directly till landed upstream
+* Next quarterly release is scheduled for 2021-05-13 - what issues do we aim to tacke for this?
+
+## Documentation
+* Mention crashing issue with macOS 11
+* (Better) describe which extensions are packaged and how to activate / use them
+* Describe possibility to build own extensions
+* General overhaul
+* Document BSD issues with unicode collations, describe how to use ICU collations (TB)
+* Document how to run multiple versions, sidebar.
+* Improve description on upgrades, both regarding PostgresApp (and it's 'editions', Sparkle feeds) and the PostgreSQL versions with different strategies (`pg_dumpall`, `pg_upgrade`)
+* Build a repository (in Wiki?) of known working cookbooks on how to build not-included extensions. Many are already contained in GitHub issues. Mention [`pgxn`](https://github.com/PostgresApp/PostgresApp/issues/167) and [`pgxnclient`](https://github.com/pgxn/pgxnclient)
+* Document ways to get a reliable backup (`pg_dumpall`, `pg_basebackup`), TimeMachine
+
+## App (GUI)
+* Auto-Expand sidebar [#574](https://github.com/PostgresApp/PostgresApp/issues/574#issuecomment-631113763), improve wording of `ServerStatus.NoBinaries` error
+* Application Icon: Unfortunately, the vector sources are missing. We should have a Big Sur like application icon. Likely just placing the current one on a  rectangular background.
+* Improve behaviour when shutting down OS [#598](https://github.com/PostgresApp/PostgresApp/issues/598)
+* Handle startup errors due to lock file [#573](https://github.com/PostgresApp/PostgresApp/issues/573)
+* Provide a self-contained version that allows relocation (`@loader_path` / `@rpath`) and JIT but without possibility to link or build extensions against it. **+** No more issues with broken code-signing. **+** No more "move me to `/Application`". **-** Even more 'editions'. **-** Would this be useful for many users?
+* Switch to `--lc-collate=C` in initdb [#216](https://github.com/PostgresApp/PostgresApp/issues/216#issuecomment-318069686)
+* Show editable `initdb` command line when opt-clicking the `Initialize` button in UI?
+* In 'Server Settings' Popup add a checkbox to [exclude from TimeMachine](https://developer.apple.com/documentation/coreservices/backup_core)?
+
+## Building / Extensions
+* Python 3 [#551](https://github.com/PostgresApp/PostgresApp/issues/551) 
+** Is the approach to build against python.org the best one?
+** Work on linking against Python stable ABI upstream
+** Check how this does work with python virtual environments (venv)
+** Document the stuff
+* `libedit` vs. `libreadline` [#144](https://github.com/PostgresApp/PostgresApp/issues/144). Licences issues, check if macOS still provides `bash` and thus the broken wrapper, fix makefile, deal with (document) conversion of history files etc. (TB has more info)
+* Create an overview which extensions are supported on cloud providers, review how we compare with this, maybe include more or refer to extension building documentation / repository [#504](https://github.com/PostgresApp/PostgresApp/issues/504)
+* Include `boost` dependent extensions [`postgis_sfcgal`](https://github.com/PostgresApp/PostgresApp/issues/529) and [`pgrouting`](https://github.com/PostgresApp/PostgresApp/issues/288)
+* Implement a QS / Test script
+  * `select version();`, some `--version` calls
+  * code signing
+  * run all executables
+  * check for being self-contained: `find /Applications/Postgres.app/Contents/Versions/$VERSION -type f -perm -0100 -exec otool -L {} \; | grep -e local -e opt`
+  * check for architecture `lipo -info` 
+  * some simple tests using extensions, mainly procedural languages
+* Support pkg-config builds against PostgresApp [#552](https://github.com/PostgresApp/PostgresApp/issues/552)
+* Exclude HTML-Documentation when building PostgreSQL. This saves ~15MB per version. Further it _may_ reduce the build dependencies (till 9.6, changed 10 and 11), but we still need to build the man-pages etc.
+* Is there a way to install extensions outside application package? e.g. using GUC `dynamic_library_path`? -> Likely not, as PGXS defines `MODULEDIR` (et al) as subdirectory of `$PREFIX`
+* Are we fine with the '[unsupported](https://www.postgresql.org/docs/current/installation-platform-notes.html#INSTALLATION-NOTES-MACOS)' use of isysroot / PG_SYSROOT?
+
+## Organisational
+* Go through open issues, comment and close
+* Process / decide on open pull requests, esp. regarding documentation and links to GUI Tools
+* Should we define Issue Templates on GitHub?
+* Cleanup of branches. Put a tag on unused branches and delete them.
+* [Trademark Policy](https://www.postgresql.org/about/policies/trademarks/)
+* Owners of postgresql.app (connection refused), postgres.app (forward to <https://postgresapp.com>) unknown
+* Sponsoring: think about [Github Sponsors](https://github.com/sponsors) [#602](https://github.com/PostgresApp/PostgresApp/issues/602#issuecomment-808339311)
+* Ensure >2 People have access to signing / sparkle certificates and Github account
+* Put some Download stats (from GitHub API) on the Homepage? ([API](https://api.github.com/repos/PostgresApp/PostgresApp/releases), [Docs]( https://docs.github.com/en/rest/reference/repos#releases))
+* Are the slow downloads still an issue? [#349](https://github.com/PostgresApp/PostgresApp/issues/349)
