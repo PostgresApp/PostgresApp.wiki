@@ -8,14 +8,14 @@ This is a scratchpad for issues discussed or to be discussed in the regular main
     * this is the plan for PostgreSQL 13. _Done_: Postgres, PostGIS - _Open_: GUI, plV8
     * reevaluate Universal Binaries for pg14 
   * Update to Python 3.9 necessary? yes, for arm64. Shall we update x86_64 as well? 
-  * 🔥 Which Bundle for Download? (e.g. all versions & all architectures, pg{11, 12, 13} x86_64, pg13 arm64)
+  * 🔥 Which Bundle for Download? _How do we call these? Bundles, Versions, Editions, Releases?_
     * pg{9.6, 10, 11, 12, 13} x86_64, pg13 arm64
     * pg13 x86_64, arm64
     * pg12 x86_64
     * pg11 x86_64
     * pg10 x86_64 (new)
     * pg9.6 x86_64 (new)
-  * Release and [Deprecation Policy](https://www.postgresql.org/support/versioning/):
+  * Release and [Deprecation](https://www.postgresql.org/support/versioning/) Policy:
      * We build and maintain (no major library updates or min. OS changes) all supported versions with latest GUI (while possible w/o OS update) as individual single version bundles and one bundle with all supported versions
      * Once deprecated, we keep the last single version bundle of that version w/o further updates
      * 🔥 This requires that we one-off release the missing single versions, unfortunately with increased OS requirements: 9.5.25, 9.4.26 
