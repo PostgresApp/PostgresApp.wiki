@@ -2,18 +2,41 @@ This is a scratchpad for issues discussed or to be discussed in the regular main
 
 ## Hot Issues
 * Apple Silicon [#602](https://github.com/PostgresApp/PostgresApp/issues/602)
-  * Are there yet possibilities for virtualisation of macOS?: [SimpleVM](https://github.com/KhaosT/SimpleVM)? [Parallels Desktop](https://my.parallels.com/desktop/beta)? [UTM](https://getutm.app/)? 
-  * GUI App als Universal Binary, PostgreSQL (et al) built for single arch with arm/x86 prefixes. Does this require increasing the min. OS version?
-  * only PostgreSQL >= 13?
-  * Update to Python 3.9 necessary?
-  * Which Packages for Download? (e.g. all versions & all architectures, pg{11, 12, 13} x86_64, pg13 arm64)
+  * Are there yet possibilities for virtualisation of macOS?: [SimpleVM](https://github.com/KhaosT/SimpleVM)? [Parallels Desktop](https://my.parallels.com/desktop/)? [UTM](https://getutm.app/)? seems not yet. Parallels will likely be the first.
+    * makes cross compilation again more interesting. Will try to use multiple external SSDs till then.
+  * GUI App as Universal Binary, PostgreSQL (et al) built for single arch with arm/x86 prefixes. Does this require increasing the min. OS version?
+    * this is the plan for PostgreSQL 13. _Done_: Postgres, PostGIS - _Open_: GUI, plV8
+    * reevaluate Universal Binaries for pg14 
+  * Update to Python 3.9 necessary? yes, for arm64. Shall we update x86_64 as well? 
+  * Which Bundle for Download? (e.g. all versions & all architectures, pg{11, 12, 13} x86_64, pg13 arm64)
+    * pg{9.6, 10, 11, 12, 13} x86_64, pg13 arm64
+    * pg13 x86_64, arm64
+    * pg12 x86_64
+    * pg11 x86_64
+    * pg10 x86_64 (new)
+    * pg9.6 x86_64 (new)
+  * Release and [Deprecation Policy](https://www.postgresql.org/support/versioning/):
+     * We build and maintain (no major library updates or min. OS changes) all supported versions with latest GUI (while possible w/o OS update) as individual single version bundles and one bundle with all supported versions
+     * Once deprecated, we keep the last single version bundle of that version w/o further updates
+     * This requires that we one-off release the missing single versions, unfortunately with increased OS requirements: 9.5.25, 9.4.26 
+     * If min. OS needs to be increased, we keep the last all-version bundle (like 9.5, 9.6, 10 for macOS 10.10)
+     * Remove PostgresApp 1 (Legacy) downloads from Homepage
+     * Sparkle Feeds: 
+       * one per supported Bundle
+       * Deprecated single-version bundle or updated min. OS: just add a message pointing to the documentation
+       * Multi-Version Bundle: include note on not (longer) included deprecated versions and documentation link
+       * merge existing multi version feeds in one new feed 'multiversion' w/o the versions in the name
+     * a new `ServerStatus.DeprecatedBinaries` will be split from `ServerStatus.NoBinaries`. Both with a link to documentation (stable URL with redirection). Detection via new build setting e.g. `DEPRECATED_PG_VERSIONS`. 
+     * Discussion: Warn on use of soon to be deprecated versions: No real benefit, as users of that versions likely will rarely update and skip multiple versions. See ne GUI message `ServerStatus.DeprecatedBinaries` instead.
+     * How to deal with beta version? _Simple_: only single version bundle with own sparkle feed. _More Useful_: integration in multi version bundle but unclear update paths. _Idea_: Use a separate `Postgres beta.App` for this to allow it to coexist.
   * PostgreSQL on-disk data structure should likely be incompatible (arch-dependent): Document upgrade path, detect specific error on startup and report in GUI. Early tests suggest that's not the case - how can we be sure?
 * Crash on macOS 11 with endpoint_security SystemExtenstions and `EINTR` [#610](https://github.com/PostgresApp/PostgresApp/issues/610), [#620]( https://github.com/PostgresApp/PostgresApp/issues/620)
   * Build a minimal environment to reproduce issue (VM?)
   * Build minimal workload to reliably trigger issue
   * Bring the issue (again) to the attention of `-hackers` [Bugs1](https://www.postgresql.org/message-id/flat/16827-7606aeb21d38c228%40postgresql.org), [Bugs2](https://www.postgresql.org/message-id/flat/16832-943d33fd58eb26e4%40postgresql.org)
   * Discuss and work on an upstream patch, maybe even patch PostgresApp directly till landed upstream
-* Next quarterly release is scheduled for 2021-05-13 - what issues do we aim to tacke for this?
+* Next [quarterly release](https://www.postgresql.org/developer/roadmap/) is scheduled for 2021-05-13 - what issues do we aim to tacke for this?
+* Define policy which libraries receive minor updates during the live cycle of a PG version & per lib. what are minor updates. Also include Python dependency.
 
 ## Documentation
 * Mention crashing issue with macOS 11
@@ -52,6 +75,7 @@ This is a scratchpad for issues discussed or to be discussed in the regular main
   * check for being self-contained: `find /Applications/Postgres.app/Contents/Versions/$VERSION -type f -perm -0100 -exec otool -L {} \; | grep -e local -e opt`
   * check for architecture `lipo -info` 
   * some simple tests using extensions, mainly procedural languages
+  * `gdalinfo --formats`, `ogrinfo --formats`
 * Support pkg-config builds against PostgresApp [#552](https://github.com/PostgresApp/PostgresApp/issues/552)
 * Exclude HTML-Documentation when building PostgreSQL. This saves ~15MB per version. Further it _may_ reduce the build dependencies (till 9.6, changed 10 and 11), but we still need to build the man-pages etc.
 * Is there a way to install extensions outside application package? e.g. using GUC `dynamic_library_path`? -> Likely not, as PGXS defines `MODULEDIR` (et al) as subdirectory of `$PREFIX`
