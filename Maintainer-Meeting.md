@@ -109,6 +109,7 @@ This is a scratchpad for issues discussed or to be discussed in the regular main
 * Ensure >=2 People have access to signing / sparkle certificates and Github account
 * Put some Download stats (from GitHub API) on the Homepage? ([API](https://api.github.com/repos/PostgresApp/PostgresApp/releases), [Docs]( https://docs.github.com/en/rest/reference/repos#releases))
 * Are the slow downloads still an issue? [#349](https://github.com/PostgresApp/PostgresApp/issues/349)
+* Mention PostgresApp Licences on Webpage and Application, check and mention licences of bundled software
 
 ## Notes for pg14:
 * `--with-lz4`
