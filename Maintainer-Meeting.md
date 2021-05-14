@@ -43,8 +43,8 @@ This is a scratchpad for issues discussed or to be discussed in the regular main
   * Getting Started
     * Which database shall I use
     * PostgreSQL Versions [Link](), PostgesApp Bundles, PostgresApp Versions
-    * Updates: PostgresApp, Postgres minor, Postgres major, Sparkle
-    * Major version Upgrade strategies: `pg_dumpall`, `pg_upgrade`, which PostgresApp bundle to use, when to switch, adoption of `latest` symlink
+    * Updates: PostgresApp, Postgres minor, Postgres major, Sparkle, remember to `ALTER EXTENSION name UPDATE;`
+    * Major version Upgrade strategies: `pg_dumpall`, `pg_upgrade`, which PostgresApp bundle to use, when to switch, adoption of `latest` symlink, `ALTER EXTENSION name UPDATE;`, `SELECT PostGIS_Extensions_Upgrade();` if PostGIS crosses the 3.0 border
     * Terminology: Cluster vs. Server
     * Run and manage multiple versions, ports, sidebar, autostart.
   * Error messages
