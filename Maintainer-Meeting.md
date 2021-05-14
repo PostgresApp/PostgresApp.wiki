@@ -92,6 +92,7 @@ This is a scratchpad for issues discussed or to be discussed in the regular main
   * check for being self-contained: `find /Applications/Postgres.app/Contents/Versions/$VERSION -type f -perm -0100 -exec otool -L {} \; | grep -e local -e opt`
   * check for architecture `lipo -info` 
   * some simple tests using extensions, mainly procedural languages
+    * PL/V8: `BEGIN; CREATE EXTENSION plv8; DO $$ plv8.elog(WARNING, 'plv8.version = ' + plv8.version); $$ LANGUAGE plv8; ROLLBACK;`
   * `gdalinfo --formats`, `ogrinfo --formats`
 * Support pkg-config builds against PostgresApp [#552](https://github.com/PostgresApp/PostgresApp/issues/552)
 * Exclude HTML-Documentation when building PostgreSQL. This saves ~15MB per version. Further it _may_ reduce the build dependencies (till 9.6, changed 10 and 11), but we still need to build the man-pages etc.
