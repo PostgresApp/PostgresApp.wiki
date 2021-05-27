@@ -113,7 +113,7 @@ This is a scratchpad for issues discussed or to be discussed in the regular main
 * Mention PostgresApp Licences in the Application ("All rights reserved." in about), check if we need to mention more licences of bundled libraries on the webpage / in GitHub / in the Application
 
 ## Notes for pg14:
-* `--with-lz4`
+* [`--with-lz4`](https://github.com/lz4/lz4/releases/latest)
 * revisit collation topic
 * revisit JIT topic
 * Version Updates: (as of 2021-05-03)
