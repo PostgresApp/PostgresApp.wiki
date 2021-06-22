@@ -97,7 +97,7 @@ This is a scratchpad for issues discussed or to be discussed in the regular main
 * Support pkg-config builds against PostgresApp [#552](https://github.com/PostgresApp/PostgresApp/issues/552)
 * Exclude HTML-Documentation when building PostgreSQL. This saves ~15MB per version. Further it _may_ reduce the build dependencies (till 9.6, changed 10 and 11), but we still need to build the man-pages etc.
 * Is there a way to install extensions outside application package? e.g. using GUC `dynamic_library_path`? -> Likely not, as PGXS defines `MODULEDIR` (et al) as subdirectory of `$PREFIX`
-* Are we fine with the '[unsupported](https://www.postgresql.org/docs/current/installation-platform-notes.html#INSTALLATION-NOTES-MACOS)' use of isysroot / PG_SYSROOT?
+* Are we fine with the '[unsupported](https://www.postgresql.org/docs/current/installation-platform-notes.html#INSTALLATION-NOTES-MACOS)' use of isysroot / PG_SYSROOT? (Updates to sysroot detection [4823621db](https://git.postgresql.org/gitweb/?p=postgresql.git;a=commit;h=4823621db), [9d23c15a0](https://git.postgresql.org/gitweb/?p=postgresql.git;a=commit;h=9d23c15a0), [50bebc1ae](https://git.postgresql.org/gitweb/?p=postgresql.git;a=commit;h=50bebc1ae), support for [older SDKs](https://commitfest.postgresql.org/33/2971/) )
 
 ## Organisational
 * Go through open issues, comment and close
