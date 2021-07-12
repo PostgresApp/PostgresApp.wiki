@@ -126,4 +126,4 @@ This is a scratchpad for issues discussed or to be discussed in the regular main
   * plv8: 3.0.x
 * revisit GDAL drivers: [raster](https://gdal.org/drivers/raster/index.html) [vector](https://gdal.org/drivers/vector/index.html) and #212, #201
 * [Extension Bugs](https://wiki.postgresql.org/wiki/PostgreSQL_14_Extension_Bugs)
-* [compatibility for older macOS](https://commitfest.postgresql.org/33/2971/)
+* [compatibility for older macOS](https://commitfest.postgresql.org/33/2971/) [committed](https://git.postgresql.org/gitweb/?p=postgresql.git;a=commit;h=f014b1b9bb8eda4e82c1805969dbae2b07b7d54d)
