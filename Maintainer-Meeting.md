@@ -89,8 +89,21 @@ This is a scratchpad for issues discussed or to be discussed in the regular main
   * `select version();`, some `--version` calls
   * code signing
   * run all executables
-  * check for being self-contained: `find /Applications/Postgres.app/Contents/Versions/$VERSION -type f -perm -0100 -exec otool -L {} \; | grep -e local -e opt`
-  * check for architecture `lipo -info` 
+  * check for being self-contained: here we include all executables, test if they use a shared lib in the homebrew and macports directories and output the details on the failed ones
+```bash
+find /Applications/Postgres.app/Contents/Versions/$VERSION \
+	-type f -perm -u+x \
+	-exec sh -c 'otool -L "$0" | grep --silent -e "/local" -e "/opt"' {} \; \
+	-exec otool -L {} \;
+```
+  * check for architecture (universal in this case): here we include `*.a` files and all executables that are not shellscripts and not `*.la` files, test for architectures and output the details on the failed ones 
+```bash
+find /Applications/Postgres.app/Contents/Versions/$VERSION \
+	\( -name "*.a" \
+	-or -type f -perm -u+x \! -name "*.la" \! -exec sh -c 'test "$(head -c2 "$0")" == "#!"' {} \; \
+	\) \! -exec lipo {} -verify_arch arm64 x86_64 \; \
+	-exec lipo {} -info \;
+```
   * some simple tests using extensions, mainly procedural languages
     * PL/V8: `BEGIN; CREATE EXTENSION plv8; DO $$ plv8.elog(WARNING, 'plv8.version = ' + plv8.version); $$ LANGUAGE plv8; ROLLBACK;`
   * `gdalinfo --formats`, `ogrinfo --formats`
