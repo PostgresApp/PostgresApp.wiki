@@ -78,7 +78,7 @@ This is a scratchpad for issues discussed or to be discussed in the regular main
 ## Building / Extensions
 * Python 3 [#551](https://github.com/PostgresApp/PostgresApp/issues/551) 
   * Is the approach to build against python.org the best one?
-  * Work on linking against Python stable ABI upstream
+  * Work on linking against Python stable ABI upstream (Upstream is [discussing](https://www.postgresql.org/message-id/flat/20211031184548.g4sxfe47n2kyi55r%40alap3.anarazel.de) dropping Python 2 support altogether)
   * Check how this does work with python virtual environments (venv)
   * Document the stuff
 * `libedit` vs. `libreadline` [#144](https://github.com/PostgresApp/PostgresApp/issues/144). Licences issues, check if macOS still provides `bash` and thus the broken wrapper, fix makefile, deal with (document) conversion of history files etc. (TB has more info)
