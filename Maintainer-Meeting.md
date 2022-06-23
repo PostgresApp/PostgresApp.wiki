@@ -140,3 +140,6 @@ find /Applications/Postgres.app/Contents/Versions/$VERSION \
 * revisit GDAL drivers: [raster](https://gdal.org/drivers/raster/index.html) [vector](https://gdal.org/drivers/vector/index.html) and #212, #201
 * [Extension Bugs](https://wiki.postgresql.org/wiki/PostgreSQL_14_Extension_Bugs)
 * [compatibility for older macOS](https://commitfest.postgresql.org/33/2971/) [committed](https://git.postgresql.org/gitweb/?p=postgresql.git;a=commit;h=f014b1b9bb8eda4e82c1805969dbae2b07b7d54d)
+
+## python2 removal
+* macOS 12.3 removes python 2, so the pythonu extension of PostgreSQL <= 12 will no longer work -> Documentation. macOS 12.0.1 till 12.2.1 may display a GUI warning if they detect the dependency: https://blog.kandji.io/apple-removing-python-2.7-what-admins-need-to-know-and-do
