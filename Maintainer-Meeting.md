@@ -125,7 +125,8 @@ find /Applications/Postgres.app/Contents/Versions/$VERSION \
 * Are the slow downloads still an issue? [#349](https://github.com/PostgresApp/PostgresApp/issues/349)
 * Mention PostgresApp Licences in the Application ("All rights reserved." in about), check if we need to mention more licences of bundled libraries on the webpage / in GitHub / in the Application
 
-## Notes for pg14:
+## Future Stuff
+### Notes for pg14:
 * [`--with-lz4`](https://github.com/lz4/lz4/releases/latest)
 * revisit collation topic
 * revisit JIT topic
@@ -141,5 +142,8 @@ find /Applications/Postgres.app/Contents/Versions/$VERSION \
 * [Extension Bugs](https://wiki.postgresql.org/wiki/PostgreSQL_14_Extension_Bugs)
 * [compatibility for older macOS](https://commitfest.postgresql.org/33/2971/) [committed](https://git.postgresql.org/gitweb/?p=postgresql.git;a=commit;h=f014b1b9bb8eda4e82c1805969dbae2b07b7d54d)
 
-## python2 removal
+### python2 removal
 * macOS 12.3 removes python 2, so the pythonu extension of PostgreSQL <= 12 will no longer work -> Documentation. macOS 12.0.1 till 12.2.1 may display a GUI warning if they detect the dependency: https://blog.kandji.io/apple-removing-python-2.7-what-admins-need-to-know-and-do
+
+### pl/TCL
+* 41a2b56ae80bd13bc4cb09c48c6f873fd4382e05 may allow to include this again
