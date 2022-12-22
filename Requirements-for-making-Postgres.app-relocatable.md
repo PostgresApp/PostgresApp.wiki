@@ -9,3 +9,7 @@
 5. Postgres.app should not register multiple login items **[nice to have]**
 
 6. Postgres.app should not launch more than one menu helpers **[required]**
+
+7. User should be able to run servers from two different versions of Postgres.app **[nice to have]**
+
+8. User should have an easy way to check the exact path of binaries that are running for a server **[required]**
