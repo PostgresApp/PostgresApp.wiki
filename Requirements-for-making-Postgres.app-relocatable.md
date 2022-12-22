@@ -1,4 +1,4 @@
-1. Postgres.app should be able to start from other locations (eg. /Applications/DevTools or ~/Applications) **[required]**
+1. Postgres.app should be able to start from other locations or with other names (eg. /Applications/Postgres-Beta.app or ~/Applications/Postgres.app) **[required]**
 
 2. Postgres.app should be able to launch from the disk image **[nice to have]**
 
