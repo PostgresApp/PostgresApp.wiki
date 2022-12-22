@@ -13,3 +13,5 @@
 7. User should be able to run servers from two different versions of Postgres.app **[nice to have]**
 
 8. User should have an easy way to check the exact path of binaries that are running for a server **[required]**
+
+9. If the user has multiple versions of Postgres.app on their system, they share user defaults and data directories **[required]**
