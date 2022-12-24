@@ -15,3 +15,7 @@
 8. User should have an easy way to check the exact path of binaries that are running for a server **[required]**
 
 9. If the user has multiple versions of Postgres.app on their system, they share user defaults and data directories **[required]**
+
+10. Allow to compile client applications (e.g. drivers like `psycopg2`) against Postgres.app **[required]**
+
+11. Allow to compile extensions against Postgres.app **[nice to have]**
