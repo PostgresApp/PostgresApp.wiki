@@ -74,6 +74,7 @@ This is a scratchpad for issues discussed or to be discussed in the regular main
 * Switch to `--lc-collate=C` in initdb [#216](https://github.com/PostgresApp/PostgresApp/issues/216#issuecomment-318069686)
 * Show editable `initdb` command line when opt-clicking the `Initialize` button in UI?
 * In 'Server Settings' Popup add a checkbox to [exclude from TimeMachine](https://developer.apple.com/documentation/coreservices/backup_core)?
+* Support assisted major version upgrades? Similar to [Debian](https://salsa.debian.org/postgresql/postgresql-common/-/blob/master/pg_upgradecluster)
 
 ## Building / Extensions
 * Python 3 [#551](https://github.com/PostgresApp/PostgresApp/issues/551) 
@@ -144,6 +145,29 @@ find /Applications/Postgres.app/Contents/Versions/$VERSION \
 
 ### python2 removal
 * macOS 12.3 removes python 2, so the pythonu extension of PostgreSQL <= 12 will no longer work -> Documentation. macOS 12.0.1 till 12.2.1 may display a GUI warning if they detect the dependency: https://blog.kandji.io/apple-removing-python-2.7-what-admins-need-to-know-and-do
+
+### pl/Perl version conflict
+
+### Apple curl updates 2023-01
+```
+curl
+Available for: macOS Big Sur
+Impact: Multiple issues in curl
+Description: Multiple issues were addressed by updating to curl
+version 7.85.0.
+CVE-2022-35252
+
+
+curl
+Available for: macOS Monterey
+Impact: Multiple issues in curl
+Description: Multiple issues were addressed by updating to curl
+version 7.86.0.
+CVE-2022-42915
+CVE-2022-42916
+CVE-2022-32221
+CVE-2022-35260
+```
 
 ### pl/TCL
 * 41a2b56ae80bd13bc4cb09c48c6f873fd4382e05 may allow to include this again
