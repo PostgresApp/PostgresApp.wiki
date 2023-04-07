@@ -1,8 +1,8 @@
 - `✅ 2.6` Postgres.app should be able to start from other locations or with other names (eg. /Applications/Postgres-Beta.app or ~/Applications/Postgres.app) **[required]**
 
-- Postgres.app should be able to launch from the disk image **[nice to have]**
+- `✅ 2.6.1` Postgres.app should be able to launch from the disk image **[nice to have]**
 
-- Postgres.app should continue working if user moves or renames the app **[required]** (ideally without any intervention from the user)
+- `✅ 2.6.1` Postgres.app should continue working if user moves or renames the app **[required]** (ideally without any intervention from the user)
 
 - Postgres.app should not register a login item when launched from disk image **[required]**
 
